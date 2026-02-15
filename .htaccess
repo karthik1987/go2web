@@ -1,0 +1,42 @@
+# Apache Configuration for GoToWebinar App
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Prevent access to .env file
+    RewriteRule ^\.env$ - [F,L]
+    
+    # Prevent directory listing
+    Options -Indexes
+    
+    # Set default charset
+    AddDefaultCharset UTF-8
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# PHP Settings
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value session.cookie_httponly 1
+</IfModule>
+
+# Deny access to sensitive files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Allow .well-known for SSL verification
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} ^/\.well-known/ [NC]
+    RewriteRule ^ - [L]
+</IfModule>

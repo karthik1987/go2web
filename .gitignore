@@ -1,0 +1,35 @@
+# Environment Configuration
+.env
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+error.log
+
+# Temporary files
+tmp/
+temp/
+cache/
+
+# Vendor/Dependencies (if using Composer)
+vendor/
+
+# OS Files
+Thumbs.db
+desktop.ini
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Test files
+test-*.php
